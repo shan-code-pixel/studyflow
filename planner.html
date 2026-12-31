@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow My Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="planner-page">
+
+    <aside class="sidebar">
+        <div class="brand">
+    <span class="brand-icon">▣</span>
+    <h2>StudyFlow</h2>
+</div>
+
+<div class="workspace-info">
+    <p>PERSONAL WORKSPACE</p>
+    <h3>My study space</h3>
+</div>
+
+        <nav>
+    <ul>
+        <li ><a href="index.html"> <span class="nav-icon">▦</span> Dashboard </a></li>
+        <li class="active"><a href="planner.html"> <span class="nav-icon">▦</span> My Planner </a></li>
+<li>
+    <span class="nav-icon">☷</span>
+    Tasks
+    <span class="task-count">8</span>
+</li>
+        <li><span class="nav-icon">▥</span> Analytics</li>
+        <li><span class="nav-icon">▤</span> Subjects</li>
+        <li><span class="nav-icon">⚙</span> Settings</li>
+    </ul>
+</nav>
+<div class="sidebar-bottom">
+    <div class="motivation">
+        <strong>A little progress, every day.</strong>
+        <p>Your future self will thank you.</p>
+    </div>
+
+    <p class="help">Help &amp; getting started</p>
+
+    <div class="profile">
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+    </div>
+</div>
+
+    </aside>
+
+    <header class="top-header">
+    <h3>My Planner</h3>
+
+    <div class="header-actions">
+    <!-- Search and search results -->
+<div class="planner-search">
+
+    <input
+        type="search"
+        id="planner-search"
+        placeholder="Search anything..."
+        aria-label="Search StudyFlow"
+    >
+
+    <!-- Results appear here -->
+    <div id="planner-search-results" hidden></div>
+
+</div>
+
+<!-- Notification bell -->
+<div class="notification-wrapper">
+    <button type="button" id="notification-button"
+            aria-label="Notifications" aria-expanded="false">
+        🔔
+    </button>
+
+    <!-- Notification popup -->
+    <div id="notification-panel" hidden>
+        <h3>Notifications</h3>
+        <div id="notification-list"></div>
+    </div>
+</div>
+
+    <span class="header-date" id="current-date"></span>
+
+     <!-- Profile avatar -->
+<div class="profile-wrapper">
+
+    <button type="button" id="profile-button"
+            aria-label="Open profile"
+            aria-expanded="false">
+        S
+    </button>
+
+    <!-- Profile popup -->
+    <div id="profile-menu" hidden>
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+
+        <button type="button" id="close-profile">
+            Close
+        </button>
+    </div>
+
+</div>
+    </div>
+   
+</header>
+
+    <main class="main-content">
+
+    <!-- Planner heading -->
+    <section class="welcome">
+        <div>
+            <h1>My Planner</h1>
+            <p>Make room for what matters. Plan your next study session.</p>
+        </div>
+
+        <button type="button" class="add-session" id="open-session">
+            ＋ Add session
+        </button>
+    </section>
+    <!-- Calendar view tabs -->
+<div class="planner-toolbar">
+
+    <!-- Calendar view tabs -->
+    <div class="planner-tabs">
+        <button type="button" class="planner-tab active-tab" data-view="month">
+            Month
+        </button>
+
+        <button type="button" class="planner-tab" data-view="week">
+            Week
+        </button>
+
+        <button type="button" class="planner-tab" data-view="day">
+            Day
+        </button>
+    </div>
+
+    <!-- Subject filter -->
+    <select id="planner-subject-filter" aria-label="Filter by subject">
+        <option value="">All subjects</option>
+    </select>
+
+</div>
+
+<div class="planner-layout">
+
+      <div class="planner-left">
+<!-- Monthly calendar -->
+<section class="calendar-card">
+
+    <div class="calendar-header">
+        <h2 id="calendar-month">November 2026</h2>
+
+        <div class="calendar-controls">
+            <button type="button" id="previous-month">‹</button>
+            <button type="button" id="today-button">Today</button>
+            <button type="button" id="next-month">›</button>
+        </div>
+    </div>
+<div id="month-view">
+    <!-- Days of the week -->
+    <div class="calendar-weekdays">
+        <span>MON</span>
+        <span>TUE</span>
+        <span>WED</span>
+        <span>THU</span>
+        <span>FRI</span>
+        <span>SAT</span>
+        <span>SUN</span>
+    </div>
+   
+
+    <!-- JavaScript will create the dates here -->
+    <div id="calendar-grid"></div>
+</div>
+ <!-- Subject color legend -->
+<div id="subject-legend"></div>
+<div id="alternate-view" hidden></div>
+
+</section>
+
+
+<!-- Week at a glance -->
+<section class="week-glance">
+
+    <div class="week-heading">
+        <h2>Your week at a glance</h2>
+        <small id="week-range"></small>
+    </div>
+
+    <div id="week-summary"></div>
+
+</section>
+
+</div>
+
+<div class="planner-right">
+
+<!-- Selected day's sessions -->
+<section class="selected-day-card">
+    <h2 id="selected-day-title">Today's sessions</h2>
+    <div id="selected-day-sessions"></div>
+</section>
+<!-- New card -->
+    <section class="horizon-card">
+        <h2>On the horizon</h2>
+
+        <div id="horizon-list"></div>
+    </section>
+
+</div>
+
+
+
+</main>
+<!-- Assignment popup -->
+<dialog id="assignment-dialog">
+    <h2>Add assignment</h2>
+
+    <form id="assignment-form">
+        <label for="assignment-title">Assignment name</label>
+        <input type="text" id="assignment-title" required>
+
+        <label for="assignment-date">Deadline</label>
+        <input type="date" id="assignment-date" required>
+
+        <!-- Save the assignment -->
+        <button type="submit" id="save-assignment">
+            Save assignment
+        </button>
+
+        <!-- Close the popup -->
+        <button type="button" id="close-assignment">
+            Close
+        </button>
+    </form>
+</dialog>
+
+<dialog id="session-dialog">
+    <h2>Add study session</h2>
+
+    <form id="session-form">
+        <!-- Select a saved subject -->
+<label for="subject">Subject</label>
+
+<select id="subject" required>
+    <option value="">Select a subject</option>
+</select>
+
+        <!-- Select the study date -->
+<label for="session-date">Date</label>
+<input type="date" id="session-date" required>
+
+        <label for="session-time">Time</label>
+        <input type="time" id="session-time" required>
+
+        <label for="duration">Duration (minutes)</label>
+        <input type="number" id="duration" min="1" required>
+
+        <div class="dialog-buttons">
+            <button type="submit">Save session</button>
+            <button type="button" id="close-session">Close</button>
+        </div>
+    </form>
+</dialog>
+
+    <!-- Connect planner JavaScript -->
+<script src="planner.js"></script>
+</body>
+</html>

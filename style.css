@@ -1129,3 +1129,561 @@ body {
     border-radius: 8px;
     cursor: pointer;
 }
+
+/* my planner page */
+/* Remove the underline from sidebar links */
+.sidebar nav a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Container for the three tabs */
+.planner-tabs {
+    display: inline-flex;
+    background: #eae8f1;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+/* Default tab design */
+.planner-tab {
+    background: transparent;
+    color: #727387;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Selected tab */
+.planner-tab.active-tab {
+    background: #fafafa;
+    color: #7051df;
+    font-weight: 600;
+}
+
+/* Hover effect */
+.planner-tab:hover {
+    color: #7051df;
+}
+
+/* Keep tabs and filter on the same row */
+.planner-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Remove extra space below the tabs */
+.planner-toolbar .planner-tabs {
+    margin-bottom: 0;
+}
+
+/* Subject filter design */
+#planner-subject-filter {
+    background: #fafafa;
+    color: #25243b;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Calendar card */
+.calendar-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Month heading and buttons */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.calendar-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-controls button {
+    background: #f3f2f8;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Seven columns for the weekdays */
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    color: #727387;
+    font-size: 11px;
+    padding: 12px 0;
+}
+
+/* Calendar date grid */
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* Each date box */
+.calendar-cell {
+    min-height: 85px;
+    border: 1px solid #e8e6ef;
+    padding: 8px;
+    font-size: 12px;
+}
+
+/* Highlight today's date */
+.calendar-cell.is-today {
+    background: #eae5fa;
+    color: #7051df;
+    font-weight: bold;
+}
+
+/* Dates from another month */
+.calendar-cell.outside-month {
+    color: #a3a1b0;
+}
+
+@media (max-width: 768px) {
+    .calendar-card {
+        padding: 10px;
+    }
+
+    .calendar-cell {
+        min-height: 48px;
+        padding: 4px;
+    }
+}
+
+/* Study session label inside the calendar */
+.calendar-session {
+    background: #eae5fa;
+    color: #7051df;
+    font-size: 10px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    display: block;
+}
+
+/* Place the calendar and daily panel beside each other */
+.planner-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+/* Daily session panel */
+.selected-day-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Session inside the panel */
+.selected-session {
+    background: #eae5fa;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.selected-session p {
+    color: #727387;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Stack the panels on mobile */
+@media (max-width: 1000px) {
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Make calendar dates look like calendar cells */
+button.calendar-cell {
+    background: #fafafa;
+    color: #25243b;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Highlight the selected date */
+button.calendar-cell.is-selected {
+    background: #eae5fa;
+    color: #7051df;
+    font-weight: bold;
+}
+
+/* Highlight a date when hovering */
+button.calendar-cell:hover {
+    background: #f0edf9;
+}
+
+/* Calendar and weekly summary */
+.planner-left {
+    min-width: 0;
+    display: grid;
+    gap: 20px;
+}
+
+/* Weekly summary card */
+.week-glance {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Heading and date range */
+.week-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* Seven days side by side */
+#week-summary {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Each day's information */
+.week-day {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.week-day strong {
+    font-size: 18px;
+    color: #25243b;
+}
+
+/* Stack days on small screens */
+@media (max-width: 600px) {
+    #week-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Day cards in Week and Day views */
+.planner-view-day {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+/* Space below the date */
+.planner-view-day h3 {
+    margin-bottom: 8px;
+}
+
+/* Cards for Week and Day views */
+.planner-view-day {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+/* Space below the date */
+.planner-view-day h3 {
+    margin-bottom: 8px;
+}
+
+/* Right-hand column */
+.planner-right {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Upcoming deadlines card */
+.horizon-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Each upcoming assignment */
+.horizon-item {
+    margin-top: 16px;
+}
+
+/* Deadline date */
+.horizon-item small {
+    color: #7051df;
+    font-size: 11px;
+}
+
+/* Assignment name */
+.horizon-item h3 {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* Deadline description */
+.horizon-item p {
+    color: #727387;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* First subject — Purple */
+.subject-color-0 {
+    background: #eae5fa;
+    color: #7051df;
+}
+
+/* Second subject — Blue */
+.subject-color-1 {
+    background: #e3edf8;
+    color: #326db4;
+}
+
+/* Third subject — Green */
+.subject-color-2 {
+    background: #e0f1e9;
+    color: #0d4e3b;
+}
+
+/* Fourth subject — Orange */
+.subject-color-3 {
+    background: #f8eddd;
+    color: #a66c20;
+}
+
+/* Container for the subject legend */
+#subject-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+/* Each subject */
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #727387;
+}
+
+/* Small colored circle */
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+/* Multiple sessions label */
+.session-counter {
+    display: block;
+    background: #eae5fa;
+    color: #7051df;
+    font-size: 10px;
+    padding: 5px 6px;
+    border-radius: 4px;
+    margin-top: 6px;
+    font-weight: normal;
+}
+
+/* Keep single session labels visible */
+.calendar-session {
+    display: block;
+}
+/* Planner session popup */
+.planner-page #session-dialog {
+    width: min(420px, 90vw);
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    background: #fafafa;
+    color: #25243b;
+}
+
+/* Popup heading */
+.planner-page #session-dialog h2 {
+    margin-bottom: 16px;
+}
+
+/* Field labels */
+.planner-page #session-dialog label {
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input fields and subject dropdown */
+.planner-page #session-dialog input,
+.planner-page #session-dialog select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #dddbe8;
+    border-radius: 8px;
+    background: white;
+    color: #25243b;
+    font: inherit;
+}
+
+/* Save and Close button container */
+.planner-page .dialog-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Save button */
+.planner-page #session-dialog button[type="submit"] {
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Close button */
+.planner-page #close-session {
+    background: #eae5fa;
+    color: #7051df;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 0;
+    cursor: pointer;
+}
+
+/* Background behind the popup */
+.planner-page #session-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Mobile Planner layout */
+@media (max-width: 768px) {
+
+    /* Stack the calendar and right-hand cards */
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Remove the sidebar offset */
+    .planner-page .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    /* Stack the heading and Add session button */
+    .planner-page .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Allow toolbar controls to wrap */
+    .planner-toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Reduce calendar padding */
+    .calendar-card {
+        padding: 10px;
+    }
+
+    /* Make date cells fit smaller screens */
+    button.calendar-cell {
+        min-width: 0;
+        min-height: 55px;
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    /* Keep long subject labels inside cells */
+    .calendar-session,
+    .session-counter {
+        overflow-wrap: anywhere;
+        font-size: 9px;
+        padding: 3px;
+    }
+
+    /* Stack the weekly summary */
+    #week-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Keep cards within the screen */
+    .planner-left,
+    .planner-right {
+        min-width: 0;
+    }
+}
+
+/* Search container */
+.planner-search {
+    position: relative;
+}
+
+/* Search results popup */
+#planner-search-results {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+}
+
+/* Each search result */
+.planner-search-item {
+    background: #eae5fa;
+    color: #25243b;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
