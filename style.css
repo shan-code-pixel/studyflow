@@ -684,3 +684,448 @@ body {
     margin: 0;
     font-size: 20px;
 }
+
+#session-dialog {
+    width: min(400px, 90vw);
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    background: #fafafa;
+    color: #25243b;
+}
+
+#session-dialog label {
+    display: block;
+    margin-top: 16px;
+}
+
+#session-dialog input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#close-session {
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#session-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dialog-buttons button {
+    background: #7051df;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#close-session {
+    margin-top: 0;
+}
+
+/* Style the delete button */
+.delete-session {
+    background: #fff0f0;
+    color: #b42318;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* Change color when hovering */
+.delete-session:hover {
+    background: #ffdada;
+}
+
+.complete-session {
+    background: #e4f3ec;
+    color: #16825e;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.complete-session:disabled {
+    cursor: default;
+}
+
+#add-subject {
+    background: #eae5fa;
+    color: #7051df;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+#add-subject:hover {
+    background: #dcd3f7;
+}
+/* Keep the two buttons together */
+.welcome-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Separate the greeting and buttons */
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Keep the buttons beside each other */
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Subject card */
+.subjects-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Each subject row */
+.subject-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3f2f8;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* Style the subject dropdown */
+#subject {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #25243b;
+    font-size: 14px;
+}
+
+/* Assignment popup */
+#assignment-dialog {
+    width: min(400px, 90vw);
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    background: #fafafa;
+    color: #25243b;
+}
+
+/* Space between fields */
+#assignment-dialog label {
+    display: block;
+    margin-top: 16px;
+}
+
+/* Style the inputs */
+#assignment-dialog input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Style the Close button */
+#close-assignment {
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Dark background behind popup */
+#assignment-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Add assignment button */
+#open-assignment {
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+/* Change color when hovering */
+#open-assignment:hover {
+    background: #6042cc;
+}
+
+/* Save assignment button */
+#save-assignment {
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Saved assignment row */
+#assignment-list .deadline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    background: #f3f2f8;
+    border-radius: 8px;
+}
+
+/* Style the assignment Delete button */
+#assignment-list .delete-session {
+    background: #fff0f0;
+    color: #b42318;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+/* Upcoming assignment label */
+.deadline-upcoming {
+    background: #eae5fa;
+    color: #7051df;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+/* Overdue assignment label */
+.deadline-overdue {
+    background: #fff0f0;
+    color: #b42318;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+/* Green completed label */
+.deadline-completed {
+    background: #e4f3ec;
+    color: #16825e;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+/* Mark as done button */
+.assignment-complete {
+    background: #e4f3ec;
+    color: #16825e;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Change color when hovering */
+.assignment-complete:hover {
+    background: #ccebdc;
+}
+
+/* Hide the button after completion */
+.assignment-complete[hidden] {
+    display: none;
+}
+
+/* Start with an empty progress bar */
+.semester-fill {
+    width: 0%;
+}
+
+/* Style the Update button */
+#edit-semester {
+    background: #7051df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+/* Style the popup */
+#semester-dialog {
+    width: min(400px, 90vw);
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    background: #fafafa;
+    color: #25243b;
+}
+
+#semester-dialog label {
+    display: block;
+    margin-top: 12px;
+}
+
+#semester-dialog input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+/* Shared button design */
+#semester-dialog button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Save button */
+#semester-dialog button[type="submit"] {
+    background: #7051df;
+    color: white;
+}
+
+/* Save button hover */
+#semester-dialog button[type="submit"]:hover {
+    background: #6042cc;
+}
+
+/* Close button */
+#close-semester {
+    background: #eae5fa;
+    color: #7051df;
+}
+
+/* Close button hover */
+#close-semester:hover {
+    background: #dcd3f7;
+}
+
+/* Position the notification popup */
+.notification-wrapper {
+    position: relative;
+}
+
+/* Bell button */
+#notification-button {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Notification popup */
+#notification-panel {
+    position: absolute;
+    top: 38px;
+    right: 0;
+    width: 280px;
+    max-width: 85vw;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+}
+
+#notification-panel h3 {
+    margin-bottom: 12px;
+}
+
+/* Each notification */
+.notification-item {
+    background: #eae5fa;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    color: #25243b;
+}
+/* Position the profile popup */
+.profile-wrapper {
+    position: relative;
+}
+
+/* Circular avatar */
+#profile-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #7051df;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Profile popup */
+#profile-menu {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 240px;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    color: #25243b;
+}
+
+#profile-menu p {
+    font-size: 13px;
+    color: #727387;
+    margin: 8px 0;
+}
+
+/* Close button */
+#close-profile {
+    background: #eae5fa;
+    color: #7051df;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}

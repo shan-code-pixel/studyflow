@@ -53,12 +53,51 @@
     <h3>Dashboard</h3>
 
     <div class="header-actions">
-        <input type="search" placeholder="Search anything...">
+    <input
+    type="search"
+    id="dashboard-search"
+    placeholder="Search anything..."
+    aria-label="Search study sessions"
+>
 
-        <button class="notification">🔔</button>
+<!-- Notification bell -->
+<div class="notification-wrapper">
+    <button type="button" id="notification-button"
+            aria-label="Notifications" aria-expanded="false">
+        🔔
+    </button>
 
-        <span class="header-date">Thu, Nov 29, 2026</span>
+    <!-- Notification popup -->
+    <div id="notification-panel" hidden>
+        <h3>Notifications</h3>
+        <div id="notification-list"></div>
     </div>
+</div>
+
+    <span class="header-date" id="current-date"></span>
+
+     <!-- Profile avatar -->
+<div class="profile-wrapper">
+
+    <button type="button" id="profile-button"
+            aria-label="Open profile"
+            aria-expanded="false">
+        S
+    </button>
+
+    <!-- Profile popup -->
+    <div id="profile-menu" hidden>
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+
+        <button type="button" id="close-profile">
+            Close
+        </button>
+    </div>
+
+</div>
+    </div>
+   
 </header>
 
     <main class="main-content">
@@ -68,34 +107,54 @@
             <p>A clear plan. A focused mind. Let’s make progress.</p>
         </div>
 
-        
+  <div class="welcome-actions">
+    <button type="button" id="open-assignment">
+    ＋ Add assignment
+</button>     
+<button type="button" id="add-subject">
+    ＋ Add subject
+</button>
+<button class="add-session" id="open-session">
+    ＋ Add study session
+</button></div> 
 
-        <button class="add-session">＋ Add study session</button>
     </section>
     <section class="stats">
     <article class="stat-card">
-        <p>Total subjects</p>
-        <h2>6</h2>
-        <small>This semester</small>
-    </article>
+    <p>Total subjects</p>
+
+    <!-- JavaScript updates this number -->
+    <h2 id="subject-count">0</h2>
+
+    <small>Saved subjects</small>
+</article>
 
     <article class="stat-card">
-        <p>Completed tasks</p>
-        <h2>24</h2>
-        <small>↑ 6 this week</small>
-    </article>
+    <p>Completed sessions</p>
+
+    <!-- JavaScript will update this number -->
+    <h2 id="completed-count">0</h2>
+
+    <small>All saved sessions</small>
+</article>
 
     <article class="stat-card">
-        <p>Study hours</p>
-        <h2>18.5 h</h2>
-        <small>↑ 12% vs last week</small>
-    </article>
+    <p>Study hours</p>
+
+    <!-- JavaScript will update this number -->
+    <h2 id="study-hours">0 h</h2>
+
+    <small>All saved sessions</small>
+</article>
 
     <article class="stat-card">
-        <p>Productivity</p>
-        <h2>86%</h2>
-        <small>↑ 8% vs last week</small>
-    </article>
+    <p>Productivity</p>
+
+    <!-- JavaScript updates this number -->
+    <h2 id="productivity-score">0%</h2>
+
+    <small>Assignment completion rate</small>
+</article>
 </section>
 
 <div class="dashboard-row">
@@ -106,7 +165,7 @@
         <a href="#">View planner →</a>
     </div>
 
-    <p class="schedule-date">THURSDAY, NOVEMBER 29</p>
+    <p class="schedule-date" id="schedule-date"></p>
 
     <div class="session">
         <span class="time">09:00</span>
@@ -146,23 +205,23 @@
     <h2>You’re building momentum</h2>
 
     <div class="goal-content">
-        <div class="goal-ring">
-            <div class="goal-center">
-                <strong>74%</strong>
-                <small>of weekly goal</small>
-            </div>
-        </div>
+        <div class="goal-ring" id="goal-ring">
+    <div class="goal-center">
+        <strong id="goal-percent">0%</strong>
+        <small>of study goal</small>
+    </div>
+</div>
 
         <div class="goal-details">
-            <h3>18.5 / 25 hours</h3>
-            <p>6.5 hours to your goal</p>
-            <span>You’ve got this.</span>
-        </div>
+    <h3 id="goal-hours">0 / 25 hours</h3>
+    <p id="goal-remaining">25 hours remaining</p>
+    <span>You've got this.</span>
+</div>
     </div>
 
     <div class="progress-track">
-        <div class="progress-fill"></div>
-    </div>
+    <div class="progress-fill" id="goal-fill"></div>
+</div>
 
     <p class="goal-message">
         A focused hour today is a step closer to your goals.
@@ -173,7 +232,7 @@
 
 <section class="productivity-card">
     <h2>Weekly productivity</h2>
-    <h3>18.5 hours</h3>
+    <h3 id="weekly-hours">0 hours</h3>
 
     <div class="chart">
         <div class="bar" style="height: 60%">
@@ -238,22 +297,101 @@
             <p>English · In 6 days</p>
         </div>
     </div>
+    <!-- Saved assignments appear here -->
+<div id="assignment-list"></div>
 </section></div>
+
+<!-- Display saved subjects -->
+<section class="subjects-card">
+    <h2>My subjects</h2>
+
+    <!-- JavaScript will add subjects here -->
+    <div id="subject-list"></div>
+</section>
 
 <section class="semester-progress">
     <div>
         <h3>A strong start to your semester</h3>
-        <p>42 of 60 topics completed across your subjects.</p>
+        <p id="semester-text">0 of 0 topics completed</p>
     </div>
 
     <div class="semester-track">
-        <div class="semester-fill"></div>
+        <div class="semester-fill" id="semester-fill"></div>
     </div>
 
-    <strong>70% complete</strong>
+    <strong id="semester-percent">0% complete</strong>
+
+    <!-- Button to edit progress -->
+    <button type="button" id="edit-semester">Update</button>
 </section>
 
+<!-- Put this popup before your script tag -->
+<dialog id="semester-dialog">
+    <h2>Update semester progress</h2>
+
+    <form id="semester-form">
+        <label for="total-topics">Total topics</label>
+        <input type="number" id="total-topics" min="1" required>
+
+        <label for="completed-topics">Completed topics</label>
+        <input type="number" id="completed-topics" min="0" required>
+
+        <button type="submit">Save</button>
+        <button type="button" id="close-semester">Close</button>
+    </form>
+</dialog>
+
 </main>
+<!-- Assignment popup -->
+<dialog id="assignment-dialog">
+    <h2>Add assignment</h2>
+
+    <form id="assignment-form">
+        <label for="assignment-title">Assignment name</label>
+        <input type="text" id="assignment-title" required>
+
+        <label for="assignment-date">Deadline</label>
+        <input type="date" id="assignment-date" required>
+
+        <!-- Save the assignment -->
+        <button type="submit" id="save-assignment">
+            Save assignment
+        </button>
+
+        <!-- Close the popup -->
+        <button type="button" id="close-assignment">
+            Close
+        </button>
+    </form>
+</dialog>
+
+<dialog id="session-dialog">
+    <h2>Add study session</h2>
+
+    <form id="session-form">
+        <!-- Select a saved subject -->
+<label for="subject">Subject</label>
+
+<select id="subject" required>
+    <option value="">Select a subject</option>
+</select>
+
+        <!-- Select the study date -->
+<label for="session-date">Date</label>
+<input type="date" id="session-date" required>
+
+        <label for="session-time">Time</label>
+        <input type="time" id="session-time" required>
+
+        <label for="duration">Duration (minutes)</label>
+        <input type="number" id="duration" min="1" required>
+
+        <div class="dialog-buttons">
+            <button type="submit">Save session</button>
+            <button type="button" id="close-session">Close</button>
+        </div>
+    </form>
+</dialog>
 
     <script src="script.js"></script>
 </body>
