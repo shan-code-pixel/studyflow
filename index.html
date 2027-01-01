@@ -24,9 +24,9 @@
         <li class="active"> <a href="index.html"><span class="nav-icon">▦</span> Dashboard </a></li>
         <li><a href="planner.html"> <span class="nav-icon">▦</span> My Planner </a></li>
 <li>
-    <span class="nav-icon">☷</span>
+    <a href="tasks.html"> <span class="nav-icon">☷</span>
     Tasks
-    <span class="task-count">8</span>
+    <span class="task-count task-badge">0</span> </a>
 </li>
         <li><span class="nav-icon">▥</span> Analytics</li>
         <li><span class="nav-icon">▤</span> Subjects</li>
@@ -130,12 +130,9 @@
 </article>
 
     <article class="stat-card">
-    <p>Completed sessions</p>
-
-    <!-- JavaScript will update this number -->
-    <h2 id="completed-count">0</h2>
-
-    <small>All saved sessions</small>
+    <p>Completed tasks</p>
+    <h2 id="completed-task-total">0</h2>
+    <small>All saved tasks</small>
 </article>
 
     <article class="stat-card">
@@ -231,7 +228,7 @@
 <section class="deadlines-card">
     <div class="schedule-header">
         <h2>Upcoming deadlines</h2>
-        <a href="#">View all →</a>
+        <a href="tasks.html">View all →</a>
     </div>
 
 
@@ -331,6 +328,8 @@
     </form>
 </dialog>
 
+
+<script src="badge.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

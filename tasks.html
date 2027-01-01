@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="planner-page">
+
+    <aside class="sidebar">
+        <div class="brand">
+    <span class="brand-icon">▣</span>
+    <h2>StudyFlow</h2>
+</div>
+
+<div class="workspace-info">
+    <p>PERSONAL WORKSPACE</p>
+    <h3>My study space</h3>
+</div>
+
+        <nav>
+    <ul>
+        <li ><a href="index.html"> <span class="nav-icon">▦</span> Dashboard </a></li>
+        <li ><a href="planner.html"> <span class="nav-icon">▦</span> My Planner </a></li>
+<li class="active">
+    <a href="tasks.html"> <span class="nav-icon">☷</span>
+    Tasks
+    <!-- JavaScript updates this number -->
+<span class="task-count task-badge">0</span> </a>
+</li>
+        <li><span class="nav-icon">▥</span> Analytics</li>
+        <li><span class="nav-icon">▤</span> Subjects</li>
+        <li><span class="nav-icon">⚙</span> Settings</li>
+    </ul>
+</nav>
+<div class="sidebar-bottom">
+    <div class="motivation">
+        <strong>A little progress, every day.</strong>
+        <p>Your future self will thank you.</p>
+    </div>
+
+    <p class="help">Help &amp; getting started</p>
+
+    <div class="profile">
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+    </div>
+</div>
+
+    </aside>
+
+    <header class="top-header">
+    <h3>Tasks</h3>
+
+    <div class="header-actions">
+    <!-- Search and search results -->
+<div class="planner-search">
+
+    <input
+        type="search"
+        id="planner-search"
+        placeholder="Search anything..."
+        aria-label="Search StudyFlow"
+    >
+
+    <!-- Results appear here -->
+    <div id="planner-search-results" hidden></div>
+
+</div>
+
+<!-- Notification bell -->
+<div class="notification-wrapper">
+    <button type="button" id="notification-button"
+            aria-label="Notifications" aria-expanded="false">
+        🔔
+    </button>
+
+    <!-- Notification popup -->
+    <div id="notification-panel" hidden>
+        <h3>Notifications</h3>
+        <div id="notification-list"></div>
+    </div>
+</div>
+
+    <span class="header-date" id="current-date"></span>
+
+     <!-- Profile avatar -->
+<div class="profile-wrapper">
+
+    <button type="button" id="profile-button"
+            aria-label="Open profile"
+            aria-expanded="false">
+        S
+    </button>
+
+    <!-- Profile popup -->
+    <div id="profile-menu" hidden>
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+
+        <button type="button" id="close-profile">
+            Close
+        </button>
+    </div>
+
+</div>
+    </div>
+   
+</header>
+
+<main class="main-content">
+
+    <!-- Tasks page heading -->
+    <section class="welcome">
+
+        <div>
+            <h1>Task management</h1>
+            <p>Small steps today. Big achievements tomorrow.</p>
+        </div>
+
+        <!-- Add task button -->
+        <button type="button" class="add-session" id="open-task">
+            ＋ Add task
+        </button>
+
+    </section>
+
+<!-- Tasks toolbar -->
+<div class="tasks-toolbar">
+
+    <!-- View buttons -->
+    <div class="task-views">
+
+        <button type="button" class="task-view active-view" data-view="board">
+            ▦ Board
+        </button>
+
+        <button type="button" class="task-view" data-view="list">
+            ☷ List
+        </button>
+
+    </div>
+
+    <!-- Task filters -->
+    <div class="task-filters">
+
+        <select id="task-subject-filter" aria-label="Filter by subject">
+            <option value="">All subjects</option>
+        </select>
+
+        <select id="task-priority-filter" aria-label="Filter by priority">
+            <option value="">Priority</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+
+        <select id="task-date-sort" aria-label="Sort by due date">
+            <option value="earliest">Earliest due</option>
+            <option value="latest">Latest due</option>
+        </select>
+
+        <!-- JavaScript will update this count -->
+        <span id="total-tasks">0 total tasks</span>
+
+    </div>
+
+</div>
+
+<!-- Task board -->
+<div class="task-board">
+
+    <!-- Pending column -->
+    <section class="task-column">
+
+        <div class="column-header">
+            <h3>🟣 Pending</h3>
+            <span class="column-count" id="pending-count">0</span>
+        </div>
+
+        <!-- Pending tasks appear here -->
+        <div id="pending-tasks"></div>
+
+        <button type="button" class="column-add" data-status="pending">
+            ＋ Add task
+        </button>
+
+    </section>
+
+    <!-- In progress column -->
+    <section class="task-column">
+
+        <div class="column-header">
+            <h3>🟡 In progress</h3>
+            <span class="column-count" id="progress-count">0</span>
+        </div>
+
+        <!-- In progress tasks appear here -->
+        <div id="progress-tasks"></div>
+
+        <button type="button" class="column-add" data-status="progress">
+            ＋ Add task
+        </button>
+
+    </section>
+
+    <!-- Completed column -->
+    <section class="task-column">
+
+        <div class="column-header">
+            <h3>🟢 Completed</h3>
+            <span class="column-count" id="completed-task-count">0</span>
+        </div>
+
+        <!-- Completed tasks appear here -->
+        <div id="completed-tasks"></div>
+
+        <button type="button" class="column-add" data-status="completed">
+            ＋ Add task
+        </button>
+
+    </section>
+
+</div>
+
+</main>
+
+<!-- Add Task popup -->
+<dialog id="task-dialog">
+
+    <h2>Add task</h2>
+
+    <form id="task-form">
+
+        <!-- Task name -->
+        <label for="task-title">Task name</label>
+        <input type="text" id="task-title" required>
+
+        <!-- Subject -->
+        <label for="task-subject">Subject</label>
+        <select id="task-subject" required>
+            <option value="">Select a subject</option>
+        </select>
+
+        <!-- Description -->
+        <label for="task-description">Description</label>
+        <textarea id="task-description" rows="3"></textarea>
+
+        <!-- Priority -->
+        <label for="task-priority">Priority</label>
+        <select id="task-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <!-- Due date -->
+        <label for="task-due-date">Due date</label>
+        <input type="date" id="task-due-date" required>
+
+        <!-- Status -->
+        <label for="task-status">Status</label>
+        <select id="task-status">
+            <option value="pending">Pending</option>
+            <option value="progress">In progress</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <!-- Popup buttons -->
+        <div class="task-dialog-buttons">
+
+            <button type="submit" id="save-task">
+                Save task
+            </button>
+
+            <button type="button" id="close-task">
+                Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+
+<script src="badge.js"></script>
+<script src="task.js"></script>
+
+</body>
+</html>

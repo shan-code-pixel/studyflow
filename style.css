@@ -1687,3 +1687,434 @@ button.calendar-cell:hover {
     font-size: 13px;
     overflow-wrap: anywhere;
 }
+
+/* Study Flow Task Page */
+
+/* Arrange the toolbar */
+.tasks-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Board and List buttons */
+.task-views {
+    display: flex;
+    gap: 4px;
+    background: #eae8f1;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.task-view {
+    background: transparent;
+    color: #727387;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Highlight the selected view */
+.task-view.active-view {
+    background: #fafafa;
+    color: #7051df;
+    font-weight: 600;
+}
+
+/* Keep filters together */
+.task-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Filter dropdowns */
+.task-filters select {
+    background: #fafafa;
+    color: #25243b;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Total task count */
+#total-tasks {
+    font-size: 13px;
+    color: #727387;
+}
+
+@media (max-width: 768px) {
+
+    .tasks-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-filters {
+        gap: 8px;
+    }
+}
+
+/* Three board columns */
+.task-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+/* Each column */
+.task-column {
+    background: #eae8f1;
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+/* Column heading */
+.column-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.column-header h3 {
+    font-size: 15px;
+    color: #25243b;
+}
+
+/* Task count badge */
+.column-count {
+    background: #ddd9e9;
+    color: #727387;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Add task button inside each column */
+.column-add {
+    width: 100%;
+    background: transparent;
+    color: #727387;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.column-add:hover {
+    background: #ddd8ef;
+    color: #7051df;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .task-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Individual task card */
+.task-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+/* Subject label and edit buttons */
+.task-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* Subject label */
+.task-subject {
+    background: #eae5fa;
+    color: #7051df;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* Edit and Delete buttons */
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.task-actions button {
+    background: transparent;
+    border: none;
+    color: #727387;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* Task name and checkbox */
+.task-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #25243b;
+}
+
+/* Checkbox color */
+.task-name input {
+    width: 16px;
+    height: 16px;
+    accent-color: #7051df;
+}
+
+/* Task description */
+.task-description {
+    color: #727387;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+/* Bottom row */
+.task-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* High priority badge */
+.priority-high {
+    background: #f8e5e8;
+    color: #b83c50;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+/* Task popup */
+#task-dialog {
+    width: min(420px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    background: #fafafa;
+    color: #25243b;
+}
+
+/* Popup heading */
+#task-dialog h2 {
+    margin-bottom: 16px;
+}
+
+/* Field labels */
+#task-dialog label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input fields */
+#task-dialog input,
+#task-dialog select,
+#task-dialog textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #dddbe8;
+    border-radius: 8px;
+    background: white;
+    color: #25243b;
+    font: inherit;
+}
+
+/* Save and Cancel buttons */
+.task-dialog-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.task-dialog-buttons button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Save button */
+#save-task {
+    background: #7051df;
+    color: white;
+}
+
+/* Cancel button */
+#close-task {
+    background: #eae5fa;
+    color: #7051df;
+}
+
+/* Background behind popup */
+#task-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Medium priority */
+.priority-medium {
+    background: #f8eddd;
+    color: #a66c20;
+}
+
+/* Low priority */
+.priority-low {
+    background: #e0f1e9;
+    color: #218568;
+}
+
+/* Shared priority badge design */
+.priority-medium,
+.priority-low,
+.priority-high {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+/* Task deadline */
+.task-date {
+    color: #727387;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* Space below the subject label */
+.task-card .task-subject {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Checkbox beside the task name */
+.task-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-name input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #7051df;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Cross out completed task names */
+#completed-tasks .task-name h3 {
+    text-decoration: line-through;
+    color: #727387;
+}
+
+/* Task card action buttons */
+.task-card .task-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Edit button */
+.task-card .task-actions button {
+    background: #eae5fa;
+    color: #7051df;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Delete button */
+.task-card .task-actions .delete-session {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+/* Show columns one below another in List view */
+.task-board.list-view {
+    grid-template-columns: 1fr;
+}
+
+/* Make task cards stretch across the list */
+.task-board.list-view .task-card {
+    width: 100%;
+}
+
+/* Mobile Tasks page */
+@media (max-width: 768px) {
+
+    /* Stack the task columns */
+    .task-board {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Stack the toolbar */
+    .tasks-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Allow filters to wrap */
+    .task-filters {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Fit cards within the screen */
+    .task-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Keep action buttons easy to tap */
+    .task-card .task-actions button {
+        min-height: 36px;
+    }
+}
+
+/* Place heading and link side by side */
+.horizon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* View all link */
+.horizon-header a {
+    color: #7051df;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Hover effect */
+.horizon-header a:hover {
+    text-decoration: none;
+}

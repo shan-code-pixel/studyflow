@@ -249,6 +249,44 @@ const matches = plannerSessions.filter(function (session) {
 
         card.appendChild(title);
         card.appendChild(details);
+
+        // Create the Delete button
+const deleteButton = document.createElement("button");
+
+deleteButton.type = "button";
+deleteButton.textContent = "Delete";
+deleteButton.className = "delete-session";
+
+// Delete the selected session
+deleteButton.addEventListener("click", function () {
+
+    // Ask before deleting
+    if (!confirm("Delete this study session?")) {
+        return;
+    }
+
+    // Find the session in the saved list
+    const index = plannerSessions.indexOf(session);
+
+    if (index !== -1) {
+
+        // Remove the session
+        plannerSessions.splice(index, 1);
+
+        // Save the updated list
+        localStorage.setItem(
+            "sessions",
+            JSON.stringify(plannerSessions)
+        );
+
+        // Update the calendar and session panels
+        refreshPlanner();
+    }
+});
+
+// Add the button to the session card
+card.appendChild(deleteButton);
+
         list.appendChild(card);
     });
 }
@@ -660,7 +698,7 @@ function showHorizon() {
     });
 
     // Show only the first two assignments
-    const nearest = upcoming.slice(0, 2);
+    const nearest = upcoming.slice(0, 5);
 
     // Clear the old list
     horizonList.textContent = "";

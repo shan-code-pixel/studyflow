@@ -297,6 +297,13 @@ function updateCompletedCount() {
     // Find the number in HTML
     const countElement = document.getElementById("completed-count");
 
+    // Stop if the old completed sessions card was removed
+if (!countElement) {
+    return;
+}
+
+    
+
     // Display the count
     countElement.textContent = count;
 }
@@ -642,6 +649,8 @@ const savedAssignments = JSON.parse(
 // Display saved assignments
 function displayAssignments() {
 
+    updateCompletedTasks();
+
     // Update the productivity card
     updateProductivity();
 
@@ -658,7 +667,23 @@ sortedAssignments.sort(function (a, b) {
 });
 
 // Display assignments in sorted order
-sortedAssignments.forEach(function (assignment) {
+// Get the start of today
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+// Keep upcoming, unfinished tasks
+const upcoming = sortedAssignments.filter(function (task) {
+
+    const deadline = new Date(task.date + "T00:00:00");
+
+    return !task.completed && deadline >= today;
+});
+
+// Show only the first 3 deadlines
+const nearest = upcoming.slice(0, 2);
+
+// Display the deadlines
+nearest.forEach(function (assignment) {
 
         // Create a row
         const row = document.createElement("div");
@@ -1038,3 +1063,16 @@ document.addEventListener("click", function (event) {
         profileButton.setAttribute("aria-expanded", "false");
     }
 });
+
+// Count completed tasks
+function updateCompletedTasks() {
+
+    // Find tasks marked as completed
+    const completedTasks = savedAssignments.filter(function (task) {
+        return task.completed === true;
+    });
+
+    // Show the count on the Dashboard
+    document.getElementById("completed-task-total").textContent =
+        completedTasks.length;
+}
