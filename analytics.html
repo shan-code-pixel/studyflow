@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="analytics-page">
+
+    <aside class="sidebar">
+        <div class="brand">
+    <span class="brand-icon">▣</span>
+    <h2>StudyFlow</h2>
+</div>
+
+<div class="workspace-info">
+    <p>PERSONAL WORKSPACE</p>
+    <h3>My study space</h3>
+</div>
+
+        <nav>
+    <ul>
+        <li ><a href="index.html"> <span class="nav-icon">▦</span> Dashboard </a></li>
+        <li ><a href="planner.html"> <span class="nav-icon">▦</span> My Planner </a></li>
+<li >
+    <a href="tasks.html"> <span class="nav-icon">☷</span>
+    Tasks
+    <!-- JavaScript updates this number -->
+<span class="task-count task-badge">0</span> </a>
+</li>
+        <li class="active"><a href="analytics.html"><span class="nav-icon">▥</span> Analytics</a></li>
+        <li><span class="nav-icon">▤</span> Subjects</li>
+        <li><span class="nav-icon">⚙</span> Settings</li>
+    </ul>
+</nav>
+<div class="sidebar-bottom">
+    <div class="motivation">
+        <strong>A little progress, every day.</strong>
+        <p>Your future self will thank you.</p>
+    </div>
+
+    <p class="help">Help &amp; getting started</p>
+
+    <div class="profile">
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+    </div>
+</div>
+
+    </aside>
+
+    <header class="top-header">
+    <h3>Analytics</h3>
+
+    <div class="header-actions">
+    <!-- Search and search results -->
+<!-- Search bar and results -->
+<div class="planner-search">
+
+    <input type="search"
+           id="planner-search"
+           placeholder="Search anything..."
+           aria-label="Search tasks">
+
+    <div id="planner-search-results" hidden></div>
+
+</div>
+
+<!-- Notification bell -->
+<div class="notification-wrapper">
+    <button type="button" id="notification-button"
+            aria-label="Notifications" aria-expanded="false">
+        🔔
+    </button>
+
+    <!-- Notification popup -->
+    <div id="notification-panel" hidden>
+        <h3>Notifications</h3>
+        <div id="notification-list"></div>
+    </div>
+</div>
+
+    <span class="header-date" id="current-date"></span>
+
+     <!-- Profile avatar -->
+<div class="profile-wrapper">
+
+    <button type="button" id="profile-button"
+            aria-label="Open profile"
+            aria-expanded="false">
+        S
+    </button>
+
+    <!-- Profile popup -->
+    <div id="profile-menu" hidden>
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+
+        <button type="button" id="close-profile">
+            Close
+        </button>
+    </div>
+
+</div>
+    </div>
+   
+</header>
+
+<main class="main-content">
+
+    <!-- Analytics heading -->
+    <section class="welcome">
+
+        <div>
+            <h1>Analytics</h1>
+            <p>See your progress. Find your rhythm. Keep growing.</p>
+        </div>
+
+        <!-- Export report button -->
+        <button type="button" class="add-session" id="export-report">
+            Export report
+        </button>
+
+    </section>
+
+<!-- Analytics toolbar -->
+<div class="analytics-toolbar">
+
+    <!-- Period tabs -->
+    <div class="analytics-tabs">
+
+        <button type="button"
+                class="analytics-tab active-tab"
+                data-period="weekly">
+            Weekly
+        </button>
+
+        <button type="button"
+                class="analytics-tab"
+                data-period="monthly">
+            Monthly
+        </button>
+
+    </div>
+
+    <!-- Date range selector -->
+    <select id="analytics-range" aria-label="Select date range">
+        <option value="0">This week</option>
+        <option value="1">Last week</option>
+    </select>
+
+</div>   
+
+<!-- Analytics statistics -->
+<section class="analytics-stats">
+
+    <article class="analytics-stat-card">
+        <p>Study hours</p>
+        <h2 id="analytics-hours">0 h</h2>
+        <small>Completed study time</small>
+    </article>
+
+    <article class="analytics-stat-card">
+        <p>Focus sessions</p>
+        <h2 id="analytics-sessions">0</h2>
+        <small>Completed sessions</small>
+    </article>
+
+    <article class="analytics-stat-card">
+        <p>Tasks completed</p>
+        <h2 id="analytics-tasks">0</h2>
+        <small>Tasks due in this period</small>
+    </article>
+
+    <article class="analytics-stat-card">
+        <p>Productivity</p>
+        <h2 id="analytics-productivity">0%</h2>
+        <small>Task completion rate</small>
+    </article>
+
+</section>
+
+<div class="analytics-chart-row">
+
+
+
+<!-- Study hours chart -->
+<section class="analytics-chart-card">
+
+    <div class="analytics-chart-header">
+        <h2>Study hours</h2>
+
+        <div class="chart-legend">
+            <span class="current-legend">Selected period</span>
+            <span class="previous-legend">Previous period</span>
+        </div>
+    </div>
+
+    <!-- JavaScript creates the bars here -->
+    <div id="study-hours-chart"></div>
+
+    <p class="chart-note" id="chart-note"></p>
+
+</section>
+
+<!-- Productivity trend -->
+<section class="trend-card">
+
+    <h2>Productivity trend</h2>
+
+    <h3 id="trend-value">0%</h3>
+
+    <!-- JavaScript draws the line here -->
+    <svg viewBox="0 0 300 120"
+         class="trend-chart"
+         role="img"
+         aria-label="Task completion trend">
+
+        <polyline id="trend-line"
+                  fill="none"
+                  stroke="#7051df"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+        </polyline>
+
+    </svg>
+
+    <div id="trend-labels"></div>
+
+</section>
+
+</div>
+
+<div class="analytics-bottom-row">
+<!-- Subject performance -->
+<section class="performance-card">
+
+    <div class="performance-header">
+        <h2>Subject performance</h2>
+
+        <a href="subjects.html">View subjects →</a>
+    </div>
+
+    <div class="performance-table-wrapper">
+        <table class="performance-table">
+
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Study hours</th>
+                    <th>Task progress</th>
+                </tr>
+            </thead>
+
+            <!-- JavaScript adds the subjects here -->
+            <tbody id="performance-body"></tbody>
+
+        </table>
+    </div>
+
+</section>
+
+<!-- Goals card -->
+<section class="analytics-goals-card">
+
+    <h2>Your goals, in motion</h2>
+
+    <!-- Weekly study goal -->
+    <div class="goal-stat">
+        <div class="goal-stat-heading">
+            <span>Weekly study goal</span>
+            <strong id="analytics-goal-hours">0 / 25 h</strong>
+        </div>
+
+        <div class="analytics-goal-track">
+            <div id="analytics-goal-fill"></div>
+        </div>
+    </div>
+
+    <!-- Task completion -->
+    <div class="goal-stat">
+        <div class="goal-stat-heading">
+            <span>Task completion</span>
+            <strong id="analytics-goal-tasks">0 / 0</strong>
+        </div>
+
+        <div class="analytics-goal-track">
+            <div id="analytics-task-fill"></div>
+        </div>
+    </div>
+
+    <!-- Monthly summary -->
+    <div class="monthly-summary">
+        <small>THIS MONTH</small>
+        <h3 id="month-study-hours">0 h</h3>
+        <p id="month-summary"></p>
+    </div>
+
+</section>
+
+</div>
+
+</main>
+
+
+
+
+
+<script src="analytics.js"></script>
+<script src="badge.js"></script>
+
+</body>
+</html>

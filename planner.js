@@ -287,6 +287,38 @@ deleteButton.addEventListener("click", function () {
 // Add the button to the session card
 card.appendChild(deleteButton);
 
+// Create the Complete button
+const completeButton = document.createElement("button");
+completeButton.type = "button";
+completeButton.className = "complete-session";
+
+// Show the current session status
+completeButton.textContent = session.completed
+    ? "Completed"
+    : "Complete";
+
+// Disable the button if already completed
+completeButton.disabled = session.completed === true;
+
+// Complete the session when clicked
+completeButton.addEventListener("click", function () {
+
+    // Mark the session as completed
+    session.completed = true;
+
+    // Save the updated sessions
+    localStorage.setItem(
+        "sessions",
+        JSON.stringify(plannerSessions)
+    );
+
+    // Refresh the planner
+    refreshPlanner();
+});
+
+// Add the button to the session card
+card.appendChild(completeButton);
+
         list.appendChild(card);
     });
 }

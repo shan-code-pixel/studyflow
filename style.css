@@ -2118,3 +2118,421 @@ button.calendar-cell:hover {
 .horizon-header a:hover {
     text-decoration: none;
 }
+
+
+/* Analytics page starts here*/
+/* Analytics toolbar */
+.analytics-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Weekly and Monthly button container */
+.analytics-tabs {
+    display: flex;
+    gap: 4px;
+    background: #eae8f1;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+/* Default tab */
+.analytics-tab {
+    background: transparent;
+    color: #727387;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Selected tab */
+.analytics-tab.active-tab {
+    background: #fafafa;
+    color: #7051df;
+    font-weight: 600;
+}
+
+/* Date selector */
+#analytics-range {
+    background: #fafafa;
+    color: #25243b;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .analytics-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+/* Four analytics cards */
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Individual card */
+.analytics-stat-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Card title */
+.analytics-stat-card p {
+    color: #727387;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Main number */
+.analytics-stat-card h2 {
+    color: #25243b;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+/* Small description */
+.analytics-stat-card small {
+    color: #727387;
+    font-size: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .analytics-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .analytics-stat-card {
+        padding: 14px;
+    }
+}
+
+/* Study hours chart card */
+.analytics-chart-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Heading and legend */
+.analytics-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Chart legend */
+.chart-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.current-legend {
+    color: #7051df;
+}
+
+.previous-legend {
+    color: #9290a5;
+}
+
+/* Chart area */
+#study-hours-chart {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* One group of bars */
+.hours-group {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* Area containing two bars */
+.hours-bars {
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    border-bottom: 1px solid #e1e1eb;
+}
+
+/* Shared bar design */
+.hours-bar {
+    width: 20px;
+    max-width: 40%;
+    border-radius: 5px 5px 0 0;
+}
+
+/* Selected period */
+.hours-bar.current {
+    background: #7051df;
+}
+
+/* Previous period */
+.hours-bar.previous {
+    background: #dcd5ed;
+}
+
+/* Day labels */
+.hours-group small {
+    display: block;
+    margin-top: 8px;
+    color: #727387;
+    font-size: 11px;
+}
+
+/* Text below the chart */
+.chart-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #727387;
+}
+
+/* Place both charts side by side */
+.analytics-chart-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Productivity trend card */
+.trend-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.trend-card h3 {
+    font-size: 28px;
+    color: #25243b;
+    margin-top: 20px;
+}
+
+/* Line chart */
+.trend-chart {
+    display: block;
+    width: 100%;
+    height: 160px;
+    margin-top: 20px;
+    background: #f0edf9;
+    border-bottom: 1px solid #e1e1eb;
+}
+
+/* Labels below the line */
+#trend-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #727387;
+    margin-top: 8px;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+    .analytics-chart-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Subject performance card */
+.performance-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Heading and link */
+.performance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.performance-header a {
+    color: #7051df;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Allow the table to scroll on small screens */
+.performance-table-wrapper {
+    overflow-x: auto;
+}
+
+/* Table design */
+.performance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.performance-table th {
+    color: #727387;
+    font-size: 12px;
+    padding: 10px;
+}
+
+.performance-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e8e6ef;
+    font-size: 14px;
+}
+
+/* Progress bar background */
+.performance-track {
+    width: 100px;
+    height: 7px;
+    background: #eae5fa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Purple progress */
+.performance-fill {
+    height: 100%;
+    background: #7051df;
+    border-radius: 10px;
+}
+
+/* Progress bar and percentage */
+.performance-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Subject performance and goals side by side */
+.analytics-bottom-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* Goals card */
+.analytics-goals-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Space between goals */
+.goal-stat {
+    margin-top: 20px;
+}
+
+/* Goal title and numbers */
+.goal-stat-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: #727387;
+    margin-bottom: 8px;
+}
+
+.goal-stat-heading strong {
+    color: #25243b;
+}
+
+/* Progress bar background */
+.analytics-goal-track {
+    height: 7px;
+    background: #eae5fa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Purple progress bars */
+#analytics-goal-fill,
+#analytics-task-fill {
+    width: 0%;
+    height: 100%;
+    background: #7051df;
+    border-radius: 10px;
+}
+
+/* Monthly summary */
+.monthly-summary {
+    background: #f0edf9;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.monthly-summary small {
+    color: #7051df;
+    font-weight: 600;
+}
+
+.monthly-summary h3 {
+    margin: 8px 0;
+}
+
+.monthly-summary p {
+    color: #727387;
+    font-size: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+    .analytics-bottom-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Analytics layout */
+@media (max-width: 768px) {
+
+    .analytics-page .analytics-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .analytics-page .analytics-chart-row,
+    .analytics-page .analytics-bottom-row {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-page .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .analytics-page #study-hours-chart {
+        gap: 4px;
+    }
+}
