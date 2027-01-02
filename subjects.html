@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Subjects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subjects-page">
+
+    <aside class="sidebar">
+        <div class="brand">
+    <span class="brand-icon">▣</span>
+    <h2>StudyFlow</h2>
+</div>
+
+<div class="workspace-info">
+    <p>PERSONAL WORKSPACE</p>
+    <h3>My study space</h3>
+</div>
+
+        <nav>
+    <ul>
+        <li ><a href="index.html"> <span class="nav-icon">▦</span> Dashboard </a></li>
+        <li ><a href="planner.html"> <span class="nav-icon">▦</span> My Planner </a></li>
+<li >
+    <a href="tasks.html"> <span class="nav-icon">☷</span>
+    Tasks
+    <!-- JavaScript updates this number -->
+<span class="task-count task-badge">0</span> </a>
+</li>
+        <li><a href="analytics.html"><span class="nav-icon">▥</span> Analytics</a></li>
+        <li class = "active"><a href="subjects.html"> <span class="nav-icon">▤</span> Subjects </a></li>
+        <li><span class="nav-icon">⚙</span> Settings</li>
+    </ul>
+</nav>
+<div class="sidebar-bottom">
+    <div class="motivation">
+        <strong>A little progress, every day.</strong>
+        <p>Your future self will thank you.</p>
+    </div>
+
+    <p class="help">Help &amp; getting started</p>
+
+    <div class="profile">
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+    </div>
+</div>
+
+    </aside>
+
+    <header class="top-header">
+    <h3>Subjects</h3>
+
+    <div class="header-actions">
+    <!-- Search and search results -->
+<!-- Search bar and results -->
+<div class="planner-search">
+
+    <input type="search"
+           id="planner-search"
+           placeholder="Search anything..."
+           aria-label="Search tasks">
+
+    <div id="planner-search-results" hidden></div>
+
+</div>
+
+<!-- Notification bell -->
+<div class="notification-wrapper">
+    <button type="button" id="notification-button"
+            aria-label="Notifications" aria-expanded="false">
+        🔔
+    </button>
+
+    <!-- Notification popup -->
+    <div id="notification-panel" hidden>
+        <h3>Notifications</h3>
+        <div id="notification-list"></div>
+    </div>
+</div>
+
+    <span class="header-date" id="current-date"></span>
+
+     <!-- Profile avatar -->
+<div class="profile-wrapper">
+
+    <button type="button" id="profile-button"
+            aria-label="Open profile"
+            aria-expanded="false">
+        S
+    </button>
+
+    <!-- Profile popup -->
+    <div id="profile-menu" hidden>
+        <strong>Shan</strong>
+        <p>Higher National Diploma in IT · Year 1</p>
+
+        <button type="button" id="close-profile">
+            Close
+        </button>
+    </div>
+
+</div>
+    </div>
+   
+</header>
+
+<main class="main-content">
+
+    <!-- Subjects page heading -->
+    <section class="welcome">
+
+        <div>
+            <h1>Subjects</h1>
+            <p>Your semester, organized one subject at a time.</p>
+        </div>
+
+        <!-- Add subject button -->
+        <button type="button" class="add-session" id="open-subject">
+            ＋ Add subject
+        </button>
+
+    </section>
+
+<!-- Subjects summary -->
+<div class="subjects-summary">
+
+    <div class="summary-item">
+        <strong id="active-subjects">0</strong>
+        <span>Active subjects</span>
+    </div>
+
+    <div class="summary-item">
+        <strong id="topics-completed">0 / 0</strong>
+        <span>Topics completed</span>
+    </div>
+
+    <div class="summary-item">
+        <strong id="subject-study-hours">0 h</strong>
+        <span>Study hours this week</span>
+    </div>
+
+    <!-- Semester label -->
+    <span class="semester-label" id="semester-label"></span>
+
+</div>
+
+<!-- Subject cards appear here -->
+<section class="subjects-grid" id="subjects-grid"></section>
+
+<!-- Upcoming exams -->
+<section class="upcoming-exams">
+
+    <div class="exam-header">
+        <div>
+            <h2>Your next milestone is getting closer</h2>
+            <p>Upcoming examinations to prepare for.</p>
+        </div>
+
+        <a href="planner.html">Open planner →</a>
+    </div>
+
+    <!-- JavaScript displays exams here -->
+    <div id="upcoming-exam-list"></div>
+
+</section>
+
+</main>
+
+<!-- Add subject popup -->
+<dialog id="subject-dialog">
+
+    <h2>Add subject</h2>
+
+    <form id="subject-form">
+
+        <!-- Subject name -->
+        <label for="new-subject-name">Subject name</label>
+        <input type="text" id="new-subject-name" required>
+
+        <!-- Course code -->
+        <label for="subject-code">Course code</label>
+        <input type="text" id="subject-code" placeholder="e.g. CS 201">
+
+        <!-- Lecturer -->
+        <label for="subject-lecturer">Lecturer</label>
+        <input type="text" id="subject-lecturer">
+
+        <!-- Subject color -->
+        <label for="subject-color">Subject color</label>
+        <input type="color" id="subject-color" value="#7051df">
+
+        <!-- Topic count -->
+        <label for="total-subject-topics">Total topics</label>
+        <input type="number" id="total-subject-topics"
+               min="1" required>
+
+        <!-- Optional exam information -->
+        <label for="subject-exam-date">Exam date</label>
+        <input type="date" id="subject-exam-date">
+
+        <label for="subject-exam-time">Exam time</label>
+        <input type="time" id="subject-exam-time">
+
+        <label for="subject-exam-room">Exam location</label>
+        <input type="text" id="subject-exam-room"
+               placeholder="e.g. Room B204">
+
+        <!-- Form buttons -->
+        <div class="subject-dialog-actions">
+            <button type="submit">Save subject</button>
+            <button type="button" id="cancel-subject">Cancel</button>
+        </div>
+
+    </form>
+
+</dialog>
+
+
+
+
+<script src="badge.js"></script>
+<script src="subjects.js"></script>
+
+</body>
+</html>

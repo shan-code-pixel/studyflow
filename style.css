@@ -2536,3 +2536,363 @@ button.calendar-cell:hover {
         gap: 4px;
     }
 }
+
+/* subjects page starts here...*/
+
+/* Summary row */
+.subjects-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+/* Each statistic */
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-item strong {
+    color: #25243b;
+    font-size: 18px;
+}
+
+.summary-item span {
+    color: #727387;
+    font-size: 13px;
+}
+
+/* Semester label */
+.semester-label {
+    margin-left: auto;
+    background: #fafafa;
+    color: #25243b;
+    border: 1px solid #e1e1eb;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .subjects-summary {
+        gap: 12px;
+    }
+
+    .semester-label {
+        margin-left: 0;
+    }
+}
+
+/* Three subject cards per row */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual subject card */
+.subject-detail-card {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+/* Book icon */
+.subject-book {
+    display: inline-flex;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+/* Subject name */
+.subject-detail-card h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+/* Small information */
+.subject-detail-card p,
+.subject-detail-card small {
+    color: #727387;
+    font-size: 12px;
+}
+
+/* Progress bar */
+.subject-progress-track {
+    height: 7px;
+    background: #eae5fa;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 14px;
+}
+
+.subject-progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Topic statistics */
+.subject-card-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.subject-card-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Exam information */
+.subject-exam {
+    border-top: 1px solid #e1e1eb;
+    padding-top: 14px;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Subject popup */
+#subject-dialog {
+    width: min(420px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 16px;
+    background: #fafafa;
+    color: #25243b;
+    padding: 24px;
+}
+
+/* Field labels */
+#subject-dialog label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input fields */
+#subject-dialog input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #dddbe8;
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* Popup buttons */
+.subject-dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.subject-dialog-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Save button */
+.subject-dialog-actions button[type="submit"] {
+    background: #7051df;
+    color: white;
+}
+
+/* Cancel button */
+#cancel-subject {
+    background: #eae5fa;
+    color: #7051df;
+}
+
+/* Background behind popup */
+#subject-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Position the menu in the card */
+.subject-detail-card {
+    position: relative;
+}
+
+/* Three-dot button */
+.subject-menu {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.subject-menu summary {
+    list-style: none;
+    cursor: pointer;
+    color: #727387;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.subject-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.subject-menu summary:hover {
+    background: #eae5fa;
+    color: #7051df;
+}
+
+/* Menu options */
+.subject-menu button {
+    display: block;
+    width: 140px;
+    background: #fafafa;
+    color: #25243b;
+    border: 1px solid #e1e1eb;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.subject-menu button:hover {
+    background: #eae5fa;
+}
+
+/* Delete option */
+.subject-menu button:last-child {
+    color: #b42318;
+}
+
+/* Upcoming exams card */
+.upcoming-exams {
+    background: #fafafa;
+    border: 1px solid #e1e1eb;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+/* Heading and link */
+.exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.exam-header p {
+    color: #727387;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.exam-header a {
+    color: #7051df;
+    background: #eae5fa;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* Two exam columns */
+#upcoming-exam-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Individual exam */
+.exam-item {
+    border-left: 3px solid #7051df;
+    padding: 6px 12px;
+}
+
+.exam-item p {
+    color: #727387;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #upcoming-exam-list {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-header {
+        flex-wrap: wrap;
+    }
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+    .subjects-page .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    /* One subject card per row */
+    .subjects-page .subjects-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    /* Fit cards on the screen */
+    .subjects-page .subject-detail-card {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    /* Allow summary items to wrap */
+    .subjects-page .subjects-summary {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .subjects-page .semester-label {
+        margin-left: 0;
+    }
+
+    /* Stack the heading and button */
+    .subjects-page .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Stack upcoming exams */
+    .subjects-page #upcoming-exam-list {
+        grid-template-columns: 1fr;
+    }
+
+    .subjects-page .exam-header {
+        flex-wrap: wrap;
+    }
+}
